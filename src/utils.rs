@@ -1,24 +1,27 @@
 pub struct Arg {
+    pub command: String,       // download, help
     pub download_file: String, // --download | -d <filename>
-    pub help: bool,            // --help | -h
     pub outpath: String,       // --out | -o
 }
 
 impl Arg {
     fn new() -> Self {
         Arg {
+            command: String::new(),
             download_file: String::new(),
-            help: false,
             outpath: String::new(),
         }
     }
 }
 
 pub fn usage(prog_name: &str) {
-    println!("usage: {prog_name} [options] ");
-    println!("options:");
-    println!("  --download | -d <file> : download <file> from model directory from HF");
-    println!("  --help     | -h        : show this help");
+    println!("usage: {prog_name} <command> [options] ");
+    println!("commands:");
+    println!("  1. download : download <file> from model directory from HF");
+    println!("      options:");
+    println!("          --file | -f <file> : file name you want to download");
+    println!("          --out  | -o <path> : path to where downloaded file is to be saved");
+    println!("  2. help     : show this help");
 }
 
 pub fn parse_cli(argv: impl Iterator<Item = String>) -> Result<Arg, String> {
@@ -28,13 +31,10 @@ pub fn parse_cli(argv: impl Iterator<Item = String>) -> Result<Arg, String> {
 
     while let Some(token) = argv.next() {
         match token.as_str() {
-            "--download" | "-d" => {
+            "--file" | "-f" => {
                 arg.download_file = argv
                     .next()
                     .ok_or_else(|| format!("missing value for {token}"))?;
-            }
-            "--help" | "-h" => {
-                arg.help = true;
             }
             "--out" | "-o" => {
                 arg.outpath = argv
@@ -44,6 +44,10 @@ pub fn parse_cli(argv: impl Iterator<Item = String>) -> Result<Arg, String> {
             t if t.starts_with('-') && t.len() > 1 => return Err(format!("unkown option: {t}")),
             _ => pos.push(token),
         }
+    }
+
+    if let Some(cmd) = pos.into_iter().next() {
+        arg.command = cmd;
     }
 
     Ok(arg)

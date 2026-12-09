@@ -10,10 +10,18 @@ fn main() -> Result<(), Box<dyn Error>> {
         .next()
         .unwrap_or_else(|| "falku".to_string());
 
-    if !arg.download_file.is_empty() {
-        install_file(arg.download_file.as_str(), arg.outpath.as_str())?;
-    } else if arg.help {
-        usage(&prog);
+    match arg.command.as_str() {
+        "download" => {
+            if arg.download_file.is_empty() {
+                return Err("missing --file | -f <name> for download".into());
+            }
+            if !arg.download_file.is_empty() {
+                install_file(arg.download_file.as_str(), arg.outpath.as_str())?;
+            }
+        }
+        "help" => usage(&prog),
+        "" => return Err("missing command (try help)".into()),
+        other => return Err(format!("unknown command: {other} (try help)").into()),
     }
 
     Ok(())
