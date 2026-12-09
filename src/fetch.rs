@@ -7,7 +7,7 @@ use std::{
 
 const MODEL_DIR: &str = "https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/resolve/main/";
 
-pub fn install_file(filename: &str) -> Result<(), Box<dyn Error>> {
+pub fn install_file(filename: &str, outpath: &str) -> Result<(), Box<dyn Error>> {
     let client = reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(600))
         .build()?;
@@ -17,7 +17,12 @@ pub fn install_file(filename: &str) -> Result<(), Box<dyn Error>> {
         .error_for_status()?;
 
     let total = response.content_length();
-    let mut file = File::create(filename)?;
+    let mut file: File;
+    if outpath.is_empty() {
+        file = File::create(filename)?;
+    } else {
+        file = File::create(outpath)?;
+    }
     let mut buf = [0u8; 64 * 1024];
     let mut downloaded: u64 = 0;
 

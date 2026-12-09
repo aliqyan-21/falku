@@ -1,6 +1,7 @@
 pub struct Arg {
     pub download_file: String, // --download | -d <filename>
     pub help: bool,            // --help | -h
+    pub outpath: String,       // --out | -o
 }
 
 impl Arg {
@@ -8,6 +9,7 @@ impl Arg {
         Arg {
             download_file: String::new(),
             help: false,
+            outpath: String::new(),
         }
     }
 }
@@ -33,6 +35,11 @@ pub fn parse_cli(argv: impl Iterator<Item = String>) -> Result<Arg, String> {
             }
             "--help" | "-h" => {
                 arg.help = true;
+            }
+            "--out" | "-o" => {
+                arg.outpath = argv
+                    .next()
+                    .ok_or_else(|| format!("missing value for {token}"))?;
             }
             t if t.starts_with('-') && t.len() > 1 => return Err(format!("unkown option: {t}")),
             _ => pos.push(token),

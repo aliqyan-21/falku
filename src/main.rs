@@ -11,9 +11,10 @@ fn main() -> Result<(), Box<dyn Error>> {
         .unwrap_or_else(|| "falku".to_string());
 
     if !arg.download_file.is_empty() {
-        install_file(arg.download_file.as_str())?;
+        install_file(arg.download_file.as_str(), arg.outpath.as_str())?;
     } else if arg.help {
         usage(&prog);
     }
+
     Ok(())
 }
