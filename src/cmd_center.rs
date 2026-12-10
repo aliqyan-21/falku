@@ -1,5 +1,7 @@
 use crate::fetch::*;
+use crate::inspect::*;
 use crate::utils::*;
+
 use candle_core::{Device, Tensor};
 use std::error::Error;
 
@@ -12,6 +14,7 @@ pub fn dispatch_commands() -> Result<(), Box<dyn Error>> {
     match arg.command.as_str() {
         "download" => download(&arg)?,
         "run" => run()?,
+        "inspect" => inspect(&arg)?,
         "help" => usage(&prog),
         "" => return Err("missing command (try help)".into()),
         other => return Err(format!("unknown command: {other} (try help)").into()),
@@ -29,6 +32,17 @@ fn download(arg: &Arg) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+fn inspect(arg: &Arg) -> Result<(), Box<dyn Error>> {
+    if arg.download_file.is_empty() {
+        return Err("missing --file | -f <name> for inspect".into());
+    }
+    if !arg.download_file.is_empty() {
+        inspect_safetensor(&arg.download_file)?;
+    }
+    Ok(())
+}
+
+#[allow(dead_code)]
 fn run() -> Result<(), Box<dyn Error>> {
     let dev = Device::Cpu;
     let x = Tensor::new(&[[1f32, 2.0], [3.0, 4.0]], &dev)?;

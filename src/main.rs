@@ -1,5 +1,6 @@
 mod cmd_center;
 mod fetch;
+mod inspect;
 mod utils;
 
 use cmd_center::dispatch_commands;
