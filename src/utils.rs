@@ -21,7 +21,8 @@ pub fn usage(prog_name: &str) {
     println!("      options:");
     println!("          --file | -f <file> : file name you want to download");
     println!("          --out  | -o <path> : path to where downloaded file is to be saved");
-    println!("  2. help     : show this help");
+    println!("  2. run      : run falcon");
+    println!("  3. help     : show this help");
 }
 
 pub fn parse_cli(argv: impl Iterator<Item = String>) -> Result<Arg, String> {
