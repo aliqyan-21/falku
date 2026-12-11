@@ -1,0 +1,4 @@
+pub const EPS: f64 = 1e-5;
+pub const EMB_MULT: f64 = 5.656854249492381;
+pub const MLP_GATE_MULT: f64 = 0.8838834764831844;
+pub const MLP_DOWN_MULT: f64 = 0.5859375;
