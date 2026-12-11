@@ -26,18 +26,18 @@ fn download(arg: &Arg) -> Result<(), Box<dyn Error>> {
     if arg.download_file.is_empty() {
         return Err("missing --file | -f <name> for download".into());
     }
-    if !arg.download_file.is_empty() {
-        install_file(arg.download_file.as_str(), arg.outpath.as_str())?;
-    }
+    install_file(arg.download_file.as_str(), arg.outpath.as_str())?;
     Ok(())
 }
 
 fn inspect(arg: &Arg) -> Result<(), Box<dyn Error>> {
-    if arg.download_file.is_empty() {
-        return Err("missing --file | -f <name> for inspect".into());
+    if arg.st_path.is_empty() {
+        return Err("missing --st <name> for inspect".into());
     }
-    if !arg.download_file.is_empty() {
-        inspect_safetensor(&arg.download_file)?;
+    if !arg.tk_path.is_empty() {
+        inspect_tokenizer(&arg.st_path, &arg.tk_path)?;
+    } else {
+        inspect_safetensor(&arg.st_path)?;
     }
     Ok(())
 }

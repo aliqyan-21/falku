@@ -2,6 +2,8 @@ pub struct Arg {
     pub command: String,       // download, help
     pub download_file: String, // --download | -d <filename>
     pub outpath: String,       // --out | -o
+    pub st_path: String,       // safetensor file path
+    pub tk_path: String,       // tokenizer json path
 }
 
 impl Arg {
@@ -10,6 +12,8 @@ impl Arg {
             command: String::new(),
             download_file: String::new(),
             outpath: String::new(),
+            st_path: String::new(),
+            tk_path: String::new(),
         }
     }
 }
@@ -22,7 +26,11 @@ pub fn usage(prog_name: &str) {
     println!("          --file | -f <file> : file name you want to download");
     println!("          --out  | -o <path> : path to where downloaded file is to be saved");
     println!("  2. run      : run falcon");
-    println!("  3. inspect  : inspect model");
+    println!("  3. inspect  : inspect files (if just --st given then safetensor file is inspected");
+    println!("                if --tk is also given then tokenizer json file is inspected)");
+    println!("      options:");
+    println!("          --st <file> : safetensor file path you want to inspect");
+    println!("          --tk <file> : tokenizer json file path you want to inspect");
     println!("  4. help     : show this help");
 }
 
@@ -40,6 +48,16 @@ pub fn parse_cli(argv: impl Iterator<Item = String>) -> Result<Arg, String> {
             }
             "--out" | "-o" => {
                 arg.outpath = argv
+                    .next()
+                    .ok_or_else(|| format!("missing value for {token}"))?;
+            }
+            "--st" => {
+                arg.st_path = argv
+                    .next()
+                    .ok_or_else(|| format!("missing value for {token}"))?;
+            }
+            "--tk" => {
+                arg.tk_path = argv
                     .next()
                     .ok_or_else(|| format!("missing value for {token}"))?;
             }
