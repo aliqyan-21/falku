@@ -25,12 +25,12 @@ pub fn usage(prog_name: &str) {
     println!("      options:");
     println!("          --file | -f <file> : file name you want to download");
     println!("          --out  | -o <path> : path to where downloaded file is to be saved");
-    println!("  2. run      : run falcon");
-    println!("  3. inspect  : inspect files (if just --st given then safetensor file is inspected");
+    println!("  2. inspect  : inspect files (if just --st given then safetensor file is inspected");
     println!("                if --tk is also given then tokenizer json file is inspected)");
     println!("      options:");
     println!("          --st <file> : safetensor file path you want to inspect");
     println!("          --tk <file> : tokenizer json file path you want to inspect");
+    println!("  3. serve    : serve the model");
     println!("  4. help     : show this help");
 }
 

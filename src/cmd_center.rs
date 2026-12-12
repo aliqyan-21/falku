@@ -1,3 +1,4 @@
+use crate::falcon::*;
 use crate::fetch::*;
 use crate::inspect::*;
 use crate::utils::*;
@@ -13,8 +14,8 @@ pub fn dispatch_commands() -> Result<(), Box<dyn Error>> {
 
     match arg.command.as_str() {
         "download" => download(&arg)?,
-        "run" => run()?,
         "inspect" => inspect(&arg)?,
+        "serve" => serve(&arg)?,
         "help" => usage(&prog),
         "" => return Err("missing command (try help)".into()),
         other => return Err(format!("unknown command: {other} (try help)").into()),
@@ -42,8 +43,15 @@ fn inspect(arg: &Arg) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+fn serve(arg: &Arg) -> Result<(), Box<dyn Error>> {
+    _ = arg;
+    run()?;
+    Ok(())
+}
+
+// -- ignore this --
 #[allow(dead_code)]
-fn run() -> Result<(), Box<dyn Error>> {
+fn check() -> Result<(), Box<dyn Error>> {
     let dev = Device::Cpu;
     let x = Tensor::new(&[[1f32, 2.0], [3.0, 4.0]], &dev)?;
     let w = Tensor::new(&[[1f32, 0.0], [0.0, 2.0], [1.0, 1.0]], &dev)?;
