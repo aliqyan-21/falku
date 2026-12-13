@@ -5,6 +5,7 @@ mod fetch;
 mod inspect;
 mod layers;
 mod utils;
+mod attention;
 
 use cmd_center::dispatch_commands;
 use std::error::Error;
